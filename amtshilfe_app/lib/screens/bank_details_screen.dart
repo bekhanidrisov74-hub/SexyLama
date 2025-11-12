@@ -1,4 +1,5 @@
 import 'package:amtshilfe_app/screens/employment_entitlements_screen.dart';
+import 'package:amtshilfe_app/util/fade_page_route.dart';
 import 'package:flutter/material.dart';
 
 class BankDetailsScreen extends StatelessWidget {
@@ -12,23 +13,23 @@ class BankDetailsScreen extends StatelessWidget {
       ),
       body: Column(
         children: [
-          const Padding(
-            padding: EdgeInsets.all(16.0),
+          Padding(
+            padding: const EdgeInsets.all(16.0),
             child: Column(
               children: [
-                Text('Schritt 3 von 5: Bankdaten'),
-                SizedBox(height: 8),
+                Text('Schritt 3 von 5: Bankdaten', style: Theme.of(context).textTheme.bodySmall),
+                const SizedBox(height: 8),
                 Row(
                   children: [
-                    Expanded(child: LinearProgressIndicator(value: 1.0)),
-                    SizedBox(width: 4),
-                    Expanded(child: LinearProgressIndicator(value: 1.0)),
-                    SizedBox(width: 4),
-                    Expanded(child: LinearProgressIndicator(value: 1.0)),
-                    SizedBox(width: 4),
-                    Expanded(child: LinearProgressIndicator(value: 0.0)),
-                    SizedBox(width: 4),
-                    Expanded(child: LinearProgressIndicator(value: 0.0)),
+                    Expanded(child: LinearProgressIndicator(value: 1.0, color: Theme.of(context).primaryColor)),
+                    const SizedBox(width: 4),
+                    Expanded(child: LinearProgressIndicator(value: 1.0, color: Theme.of(context).primaryColor)),
+                    const SizedBox(width: 4),
+                    Expanded(child: LinearProgressIndicator(value: 1.0, color: Theme.of(context).primaryColor)),
+                    const SizedBox(width: 4),
+                    const Expanded(child: LinearProgressIndicator(value: 0.0)),
+                    const SizedBox(width: 4),
+                    const Expanded(child: LinearProgressIndicator(value: 0.0)),
                   ],
                 ),
               ],
@@ -44,16 +45,14 @@ class BankDetailsScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
+                        Text(
                           'Ihre Bankdaten',
-                          style: TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style: Theme.of(context).textTheme.headlineSmall,
                         ),
                         const SizedBox(height: 8),
-                        const Text(
+                        Text(
                           'Bitte geben Sie Ihre Bankverbindung an. Diese wird für zukünftige Transaktionen benötigt.',
+                          style: Theme.of(context).textTheme.bodyMedium,
                         ),
                         const SizedBox(height: 16),
                         TextFormField(
@@ -72,22 +71,20 @@ class BankDetailsScreen extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 8),
-                        const Text(
+                        Text(
                           'Beispiel: AT611904400234573201',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Colors.grey,
-                          ),
+                          style: Theme.of(context).textTheme.bodySmall,
                         ),
                         const SizedBox(height: 16),
                         TextFormField(
                           initialValue: 'AT12 3456',
-                          decoration: const InputDecoration(
+                          decoration: InputDecoration(
                             labelText: 'IBAN (mit Fehler)',
-                            border: OutlineInputBorder(
+                            border: const OutlineInputBorder(
                               borderSide: BorderSide(color: Colors.red),
                             ),
                             errorText: 'Die IBAN ist ungültig. Bitte überprüfen Sie Ihre Eingabe.',
+                            errorStyle: TextStyle(color: Theme.of(context).colorScheme.error),
                           ),
                         ),
                       ],
@@ -104,8 +101,8 @@ class BankDetailsScreen extends StatelessWidget {
         child: ElevatedButton(
           onPressed: () {
             Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (context) => const EmploymentEntitlementsScreen(),
+              FadePageRoute(
+                child: const EmploymentEntitlementsScreen(),
               ),
             );
           },

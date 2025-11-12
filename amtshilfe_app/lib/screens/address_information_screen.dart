@@ -1,4 +1,5 @@
 import 'package:amtshilfe_app/screens/bank_details_screen.dart';
+import 'package:amtshilfe_app/util/fade_page_route.dart';
 import 'package:flutter/material.dart';
 
 class AddressInformationScreen extends StatelessWidget {
@@ -16,15 +17,15 @@ class AddressInformationScreen extends StatelessWidget {
             padding: const EdgeInsets.all(16.0),
             child: Row(
               children: [
-                const Expanded(
+                Expanded(
                   child: Column(
                     children: [
                       CircleAvatar(
                         backgroundColor: Colors.green,
-                        child: Icon(Icons.check, color: Colors.white),
+                        child: const Icon(Icons.check, color: Colors.white),
                       ),
-                      SizedBox(height: 8),
-                      Text('Personal'),
+                      const SizedBox(height: 8),
+                      Text('Personal', style: Theme.of(context).textTheme.bodySmall),
                     ],
                   ),
                 ),
@@ -34,15 +35,15 @@ class AddressInformationScreen extends StatelessWidget {
                     color: Colors.grey,
                   ),
                 ),
-                const Expanded(
+                Expanded(
                   child: Column(
                     children: [
                       CircleAvatar(
-                        backgroundColor: Colors.blue,
-                        child: Text('2', style: TextStyle(color: Colors.white)),
+                        backgroundColor: Theme.of(context).primaryColor,
+                        child: const Text('2', style: TextStyle(color: Colors.white)),
                       ),
-                      SizedBox(height: 8),
-                      Text('Address', style: TextStyle(fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 8),
+                      Text('Address', style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold)),
                     ],
                   ),
                 ),
@@ -52,15 +53,15 @@ class AddressInformationScreen extends StatelessWidget {
                     color: Colors.grey,
                   ),
                 ),
-                const Expanded(
+                Expanded(
                   child: Column(
                     children: [
                       CircleAvatar(
-                        backgroundColor: Colors.white,
-                        child: Text('3'),
+                        backgroundColor: Theme.of(context).cardColor,
+                        child: const Text('3'),
                       ),
-                      SizedBox(height: 8),
-                      Text('Contact'),
+                      const SizedBox(height: 8),
+                      Text('Contact', style: Theme.of(context).textTheme.bodySmall),
                     ],
                   ),
                 ),
@@ -77,12 +78,9 @@ class AddressInformationScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
+                        Text(
                           'Primary Residence Address',
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style: Theme.of(context).textTheme.titleLarge,
                         ),
                         const SizedBox(height: 16),
                         TextFormField(
@@ -147,8 +145,8 @@ class AddressInformationScreen extends StatelessWidget {
         child: ElevatedButton(
           onPressed: () {
             Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (context) => const BankDetailsScreen(),
+              FadePageRoute(
+                child: const BankDetailsScreen(),
               ),
             );
           },

@@ -15,15 +15,15 @@ class EmploymentEntitlementsScreen extends StatelessWidget {
             padding: const EdgeInsets.all(16.0),
             child: Row(
               children: [
-                const Expanded(
+                Expanded(
                   child: Column(
                     children: [
                       CircleAvatar(
-                        backgroundColor: Colors.blue,
-                        child: Icon(Icons.check, color: Colors.white),
+                        backgroundColor: Theme.of(context).primaryColor,
+                        child: const Icon(Icons.check, color: Colors.white),
                       ),
-                      SizedBox(height: 8),
-                      Text('Personal Info'),
+                      const SizedBox(height: 8),
+                      Text('Personal Info', style: Theme.of(context).textTheme.bodySmall),
                     ],
                   ),
                 ),
@@ -33,15 +33,15 @@ class EmploymentEntitlementsScreen extends StatelessWidget {
                     color: Colors.grey,
                   ),
                 ),
-                const Expanded(
+                Expanded(
                   child: Column(
                     children: [
                       CircleAvatar(
-                        backgroundColor: Colors.blue,
-                        child: Text('2', style: TextStyle(color: Colors.white)),
+                        backgroundColor: Theme.of(context).primaryColor,
+                        child: const Text('2', style: TextStyle(color: Colors.white)),
                       ),
-                      SizedBox(height: 8),
-                      Text('Employment', style: TextStyle(fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 8),
+                      Text('Employment', style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold)),
                     ],
                   ),
                 ),
@@ -51,15 +51,15 @@ class EmploymentEntitlementsScreen extends StatelessWidget {
                     color: Colors.grey,
                   ),
                 ),
-                const Expanded(
+                Expanded(
                   child: Column(
                     children: [
                       CircleAvatar(
-                        backgroundColor: Colors.white,
-                        child: Text('3'),
+                        backgroundColor: Theme.of(context).cardColor,
+                        child: const Text('3'),
                       ),
-                      SizedBox(height: 8),
-                      Text('Review'),
+                      const SizedBox(height: 8),
+                      Text('Review', style: Theme.of(context).textTheme.bodySmall),
                     ],
                   ),
                 ),
@@ -69,15 +69,15 @@ class EmploymentEntitlementsScreen extends StatelessWidget {
                     color: Colors.grey,
                   ),
                 ),
-                const Expanded(
+                Expanded(
                   child: Column(
                     children: [
                       CircleAvatar(
-                        backgroundColor: Colors.white,
-                        child: Text('4'),
+                        backgroundColor: Theme.of(context).cardColor,
+                        child: const Text('4'),
                       ),
-                      SizedBox(height: 8),
-                      Text('Submit'),
+                      const SizedBox(height: 8),
+                      Text('Submit', style: Theme.of(context).textTheme.bodySmall),
                     ],
                   ),
                 ),
@@ -89,7 +89,7 @@ class EmploymentEntitlementsScreen extends StatelessWidget {
               padding: const EdgeInsets.all(16.0),
               children: [
                 ExpansionTile(
-                  title: const Text('Employment Information'),
+                  title: Text('Employment Information', style: Theme.of(context).textTheme.titleLarge),
                   initiallyExpanded: true,
                   children: [
                     Padding(
@@ -151,15 +151,16 @@ class EmploymentEntitlementsScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 ExpansionTile(
-                  title: const Text('Entitlement Information'),
+                  title: Text('Entitlement Information', style: Theme.of(context).textTheme.titleLarge),
                   children: [
                     Padding(
                       padding: const EdgeInsets.all(16.0),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
+                          Text(
                             'Are you currently receiving or have you applied for any of the following benefits?',
+                            style: Theme.of(context).textTheme.bodyMedium,
                           ),
                           const SizedBox(height: 16),
                           CheckboxListTile(

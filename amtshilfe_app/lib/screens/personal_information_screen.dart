@@ -1,4 +1,5 @@
 import 'package:amtshilfe_app/screens/address_information_screen.dart';
+import 'package:amtshilfe_app/util/fade_page_route.dart';
 import 'package:flutter/material.dart';
 
 class PersonalInformationScreen extends StatelessWidget {
@@ -16,7 +17,7 @@ class PersonalInformationScreen extends StatelessWidget {
               Expanded(
                 child: Container(
                   height: 4.0,
-                  color: Colors.blue,
+                  color: Theme.of(context).primaryColor,
                 ),
               ),
               Expanded(
@@ -50,12 +51,9 @@ class PersonalInformationScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
+                  Text(
                     'Basic Information',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
@@ -90,12 +88,9 @@ class PersonalInformationScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
+                  Text(
                     'Contact Details',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
@@ -123,12 +118,9 @@ class PersonalInformationScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
+                  Text(
                     'Address',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
@@ -178,8 +170,8 @@ class PersonalInformationScreen extends StatelessWidget {
               child: ElevatedButton(
                 onPressed: () {
                   Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (context) => const AddressInformationScreen(),
+                    FadePageRoute(
+                      child: const AddressInformationScreen(),
                     ),
                   );
                 },
